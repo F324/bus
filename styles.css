@@ -1,0 +1,554 @@
+:root {
+  --bg: #070b14;
+  --bg-glow: #0f1d36;
+  --panel: #111a2c;
+  --panel-2: #0c1424;
+  --border: #24324a;
+  --text: #f3f6fb;
+  --muted: #93a4bf;
+  --accent: #ffc233;
+  --danger: #ff8585;
+  --warn: #ffcf70;
+  --radius: 20px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1100px 600px at 50% -10%, var(--bg-glow), transparent 65%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding:
+    calc(0.8rem + env(safe-area-inset-top))
+    calc(clamp(1rem, 4vw, 2.5rem) + env(safe-area-inset-right))
+    0.8rem
+    calc(clamp(1rem, 4vw, 2.5rem) + env(safe-area-inset-left));
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: #3a4d6d;
+}
+
+.icon-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.icon-btn.is-loading svg {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-btn.is-loading svg {
+    animation: none;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #10151f;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.clock {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- layout ---------- */
+
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.7rem, 1.6vw, 1rem);
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding:
+    0.15rem
+    calc(clamp(1rem, 4vw, 2.5rem) + env(safe-area-inset-right))
+    calc(1rem + env(safe-area-inset-bottom))
+    calc(clamp(1rem, 4vw, 2.5rem) + env(safe-area-inset-left));
+}
+
+/* ---------- selectors ---------- */
+
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(0.7rem, 2vw, 1rem);
+  padding: clamp(0.7rem, 1.6vw, 0.9rem);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.field-label {
+  padding-left: 0.2rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 2.7rem 0.55rem 0.95rem;
+  color: var(--text);
+  background-color: var(--panel-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a9b8d0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font: inherit;
+  font-size: clamp(1rem, 2vw, 1.08rem); /* never below 16px: stops iOS zoom-on-focus */
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+select:hover:not(:disabled) {
+  border-color: #3a4d6d;
+}
+
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+option {
+  color: #0b1220;
+  background: #ffffff;
+}
+
+/* ---------- countdown board ---------- */
+
+.board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.45rem, 1.5vh, 0.95rem);
+  padding: clamp(1rem, 2.2vh, 1.6rem) clamp(1rem, 4vw, 3rem) clamp(1rem, 2.3vh, 1.7rem);
+  text-align: center;
+  background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: clamp(20px, 3vw, 30px);
+  box-shadow:
+    0 24px 60px -30px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.board-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 1px;
+}
+
+.line-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 3.6rem;
+  padding: 0.3rem 1rem;
+  border-radius: 14px;
+  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.6);
+}
+
+.line-badge[hidden] {
+  display: none;
+}
+
+.route-desc {
+  color: var(--muted);
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.stop-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4.2vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.countdown {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.3rem, 1.2vw, 0.9rem);
+  margin: clamp(0.1rem, 1vh, 0.6rem) 0;
+  line-height: 0.82;
+}
+
+.countdown-number {
+  min-width: 1.14em;
+  color: var(--text);
+  font-size: clamp(5.5rem, min(27vw, 31vh), 20rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-shadow: 0 0 70px rgba(255, 194, 51, 0.16);
+}
+
+.countdown-unit {
+  color: var(--accent);
+  font-size: clamp(2rem, min(7vw, 11vh), 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.countdown.is-now .countdown-number {
+  min-width: 0;
+  color: var(--accent);
+  font-size: clamp(3.6rem, min(17vw, 22vh), 13rem);
+  letter-spacing: -0.03em;
+}
+
+.countdown.is-now .countdown-unit {
+  display: none;
+}
+
+.countdown.is-empty .countdown-number {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+/* ---------- detail + following buses ---------- */
+
+.eta {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.eta[data-state="idle"] {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.next {
+  width: 100%;
+  max-width: 720px;
+  margin-top: clamp(0.25rem, 1vh, 0.6rem);
+  padding-top: clamp(0.5rem, 1.4vh, 0.8rem);
+  border-top: 1px solid var(--border);
+}
+
+.next[hidden] {
+  display: none;
+}
+
+.next-title {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.next-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-list li {
+  display: grid;
+  grid-template-columns: 5.2em 3.4em 1fr;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.45rem 0.85rem;
+  text-align: left;
+  font-size: clamp(0.98rem, 2vw, 1.2rem);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+.next-min {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.next-time {
+  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.next-dest {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- status line ---------- */
+
+.statusbar {
+  min-height: 1.2em;
+  padding: 0.1rem 0 0.3rem;
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+.status {
+  color: var(--muted);
+}
+
+.status.is-warn {
+  color: var(--warn);
+}
+
+.status.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .picker {
+    grid-template-columns: 1fr;
+  }
+
+  .clock {
+    font-size: 1.2rem;
+  }
+
+  .next-list li {
+    grid-template-columns: 4.6em 3.2em 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0.7rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-sub {
+    display: none;
+  }
+}
+
+/* Phones held sideways (or any short window): compress the layout so the big
+   countdown still fits on screen without scrolling. The "next buses" list is
+   hidden here — landscape is just for a quick glance at the number. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .topbar {
+    padding-top: calc(0.45rem + env(safe-area-inset-top));
+    padding-bottom: 0.45rem;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .clock {
+    padding: 0.25rem 0.7rem;
+    font-size: 1.1rem;
+  }
+
+  .icon-btn {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .page {
+    gap: 0.5rem;
+    padding-top: 0.1rem;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+
+  .picker {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .field {
+    gap: 0.2rem;
+  }
+
+  .field-label {
+    font-size: 0.62rem;
+  }
+
+  select {
+    min-height: 2.5rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .board {
+    gap: 0.2rem;
+    padding: 0.5rem 1rem 0.7rem;
+    border-radius: 18px;
+  }
+
+  .line-badge {
+    min-width: 2.6rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 10px;
+    font-size: 1.35rem;
+  }
+
+  .route-desc {
+    font-size: 0.85rem;
+  }
+
+  .stop-title {
+    font-size: 1.3rem;
+  }
+
+  .countdown {
+    margin: 0;
+  }
+
+  .countdown-number {
+    font-size: clamp(3rem, min(20vw, 38vh), 7rem);
+  }
+
+  .countdown-unit {
+    font-size: clamp(1.2rem, 7vh, 2.2rem);
+  }
+
+  .eta {
+    font-size: 1rem;
+  }
+
+  .next {
+    display: none;
+  }
+
+  .statusbar {
+    padding: 0;
+    font-size: 0.72rem;
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Big-font countdown to the next Nysse bus in Tampere for the line and stop you choose.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nysse">
+  <title>Nysse · Tampere bus countdown</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-text">Nysse <span class="brand-sub">Tampere bus countdown</span></span>
+    </div>
+    <div class="topbar-right">
+      <time id="clock" class="clock">--:--</time>
+      <button id="refresh-btn" class="icon-btn" type="button" aria-label="Refresh departures now" title="Refresh now" disabled>
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="picker" aria-label="Choose a bus line and stop">
+      <label class="field">
+        <span class="field-label">Bus line</span>
+        <select id="line-select"></select>
+      </label>
+      <label class="field">
+        <span class="field-label">Bus stop</span>
+        <select id="stop-select" disabled></select>
+      </label>
+    </section>
+
+    <section class="board" id="board" aria-label="Next bus countdown">
+      <div class="board-head">
+        <span class="line-badge" id="line-badge" hidden></span>
+        <span class="route-desc" id="route-desc"></span>
+      </div>
+
+      <h1 class="stop-title" id="stop-title">Pick a line and a stop</h1>
+
+      <div class="countdown" id="countdown">
+        <span class="countdown-number" id="countdown-number">--</span>
+        <span class="countdown-unit" id="countdown-unit">min</span>
+      </div>
+
+      <p class="eta" id="eta" role="status" aria-live="polite" data-state="idle">
+        Choose a bus line and a stop to see when the next bus arrives.
+      </p>
+
+      <div class="next" id="next" hidden>
+        <h2 class="next-title">Next buses on this line</h2>
+        <ol class="next-list" id="next-list"></ol>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <span class="status" id="status" role="status" aria-live="polite">Loading timetables…</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
